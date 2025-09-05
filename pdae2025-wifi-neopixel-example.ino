@@ -51,8 +51,8 @@ ported for sparkfun esp32
 //const char* ssid     = ""; //Colocar los datos de su red WiFi
 //const char* password = "";
 
-const char* ssid     = "RODBARR-NG_2.4G";       //Comentar estos datos al configurar su propia red
-const char* password = "%Internet9876";  //Comentar estos datos al configurar su propia red
+const char* ssid     = "galileo";       //Comentar estos datos al configurar su propia red
+const char* password = "";  //Comentar estos datos al configurar su propia red
 
 ///Definicion de webserver
 WiFiServer server(80);
@@ -152,13 +152,14 @@ void loop(){
             client.println();
 
             //Determinar temperatura
+            // Agregar información para capturar temperatura
            
             // the content of the HTTP response follows the header:
             client.print("<h1 align=\"center\"> Lab No. 1 - PDAE - EAE</h1>");
             client.print("<form method=\"get\" action=\"/H1\"> <button style=\"background-color: #0000CC; font-size:50px; color:#FFFFFF; height:120px;width:100%\" type=\"submit\"> Neopixel SEC1 </button> </form>");
             client.print("<form method=\"get\" action=\"/L\"> <button style=\"background-color: #00CC00; font-size:50px; color:#FFFFFF; height:120px;width:100%\" type=\"submit\"> Neopixel OFF </button> </form>");
             client.print("<h1 align=\"center\">La temperatura en el ambiente es ");
-            //client.print(tempParaDesplegar);
+            //client.print(tempParaDesplegar);     // Variable para desplegar la temperatura obtenida por el sensor
             client.print(" &#176;C </h1>");
 
             Serial.print("Temp = ");
@@ -245,3 +246,4 @@ void playNeopixels()
     delay(500);                                         //Retardo de encendido en cada pixel;
   }
 }
+
